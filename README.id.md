@@ -10,7 +10,7 @@
 
 <p>
   <strong>Jembatan Universal Chromium MCP + CDP untuk AI Agent</strong><br/>
-  Hubungkan Antigravity, Claude Desktop/Code, Cursor, Windsurf, Gemini CLI, dan klien MCP lainnya ke browser Chromium <em>asli</em> Anda (Brave, Chrome, Edge, Vivaldi, Arc) dengan sesi login terjaga, overlay kursor mirip manusia, dan tanpa perlu install Node.js.
+  Alternatif &amp; pengganti open-source lokal untuk <strong>Muse from Meta</strong> — hubungkan Antigravity, Claude Desktop/Code, Cursor, Windsurf, Gemini CLI, dan klien MCP lainnya ke browser Chromium <em>asli</em> Anda (Brave, Chrome, Edge, Vivaldi, Arc) dengan sesi login terjaga, overlay kursor mirip manusia, dan tanpa perlu install Node.js.
 </p>
 
 <p>

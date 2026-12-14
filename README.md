@@ -10,7 +10,7 @@
 
 <p>
   <strong>Universal Chromium MCP + CDP Bridge for AI Agents</strong><br/>
-  Let Antigravity, Claude Desktop/Code, Cursor, Windsurf, Gemini CLI, and any MCP client drive your <em>real</em> browser (Brave, Chrome, Edge, Vivaldi, Arc) with live sessions, human-like cursor overlay, and zero Node.js dependency.
+  An open-source, local-first alternative &amp; replacement for <strong>Muse from Meta</strong> — let Antigravity, Claude Desktop/Code, Cursor, Windsurf, Gemini CLI, and any MCP client drive your <em>real</em> browser (Brave, Chrome, Edge, Vivaldi, Arc) with live sessions, human-like cursor overlay, and zero Node.js dependency.
 </p>
 
 <p>
