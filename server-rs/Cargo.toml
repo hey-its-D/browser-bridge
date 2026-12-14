@@ -1,0 +1,22 @@
+[package]
+name = "browser-bridge"
+version = "2.1.7"
+edition = "2021"
+description = "Lightweight single-binary MCP server and WebSocket hub for Browser Bridge"
+authors = ["Uwuh (hey-its-D)"]
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/hey-its-D/browser-bridge"
+homepage = "https://github.com/hey-its-D/browser-bridge"
+
+[dependencies]
+futures-util = "0.3"
+getrandom = "0.2"
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "io-std", "sync", "time", "process"] }
+tokio-tungstenite = "0.24"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

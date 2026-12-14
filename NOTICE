@@ -1,0 +1,20 @@
+Browser Bridge (BrowserBridge)
+Copyright (c) 2026 Uwuh (hey-its-D)
+Original Repository: https://github.com/hey-its-D/browser-bridge
+License: GNU Affero General Public License v3.0 (AGPL-3.0-or-later)
+
+ATTRIBUTION & COPYLEFT NOTICE:
+1. This project is free and open-source software licensed under the GNU Affero
+   General Public License v3.0 (see the LICENSE file for full terms).
+2. Any fork, redistribution, derivative work, or modified version (including
+   network/SaaS deployments) MUST:
+   a) Retain this NOTICE file and the LICENSE file intact;
+   b) Preserve all copyright headers and attribution to the original author
+      Uwuh (hey-its-D) and original repository
+      https://github.com/hey-its-D/browser-bridge;
+   c) Prominently state any modifications made to the original files; and
+   d) License the entire work and publish its complete corresponding source code
+      for free under AGPL-3.0-or-later.
+3. Removing author attribution, rebranding to hide origin, or relicensing this
+   code for proprietary/closed-source commercial resale is strictly prohibited
+   and violates the GNU AGPLv3 license.

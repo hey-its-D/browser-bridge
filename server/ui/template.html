@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browser Bridge</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      background: var(--color-background-primary, #111318);
+      color: var(--color-text-primary, #f3f4f6);
+      font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+      font-size: 13px;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+    .hidden { display: none !important; }
+
+    /* Inline Card Mode */
+    .card {
+      background: var(--color-background-secondary, #1a1d24);
+      border: 1px solid var(--color-border-primary, rgba(255, 255, 255, 0.1));
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .globe-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #10b981;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .globe-badge.error {
+      background: rgba(239, 68, 68, 0.16);
+      color: #ef4444;
+    }
+    .globe-badge.paused {
+      background: rgba(59, 130, 246, 0.16);
+      color: #3b82f6;
+    }
+    .card-meta { min-width: 0; flex: 1; }
+    .card-title { font-weight: 600; font-size: 14px; }
+    .card-status {
+      font-size: 12px;
+      color: var(--color-text-secondary, #9ca3af);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .thumb-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--color-border-primary, rgba(255, 255, 255, 0.1));
+      background: #0b0d11;
+      cursor: pointer;
+    }
+    .thumb-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .card.expanded .thumb-wrap img {
+      max-height: 520px;
+      object-fit: contain;
+    }
+    .btn-pill {
+      width: 100%;
+      border: none;
+      border-radius: 9999px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--color-background-tertiary, #2b2f3a);
+      color: var(--color-text-primary, #f9fafb);
+      transition: background 0.15s ease;
+    }
+    .btn-pill:hover { filter: brightness(1.12); }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Side Pane Mode */
+    .pane {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-height: 420px;
+      background: var(--color-background-primary, #111318);
+    }
+    .pane-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--color-border-primary, rgba(255, 255, 255, 0.08));
+      background: var(--color-background-secondary, #161920);
+      flex-wrap: wrap;
+    }
+    .pane-status-title { font-size: 14px; font-weight: 600; }
+    .pane-status-sub {
+      font-size: 12px;
+      color: var(--color-text-secondary, #9ca3af);
+    }
+    .pane-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid var(--color-border-primary, rgba(255, 255, 255, 0.12));
+      background: var(--color-background-tertiary, #222631);
+      color: var(--color-text-primary, #f3f4f6);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { filter: brightness(1.12); }
+    .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn-success {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn-live.on {
+      border-color: rgba(16, 185, 129, 0.6);
+      color: #34d399;
+    }
+    .tab-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--color-border-primary, rgba(255, 255, 255, 0.08));
+      background: var(--color-background-secondary, #14171d);
+    }
+    .tab-chip {
+      max-width: 190px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      background: transparent;
+      color: var(--color-text-secondary, #9ca3af);
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+    .tab-chip.active {
+      background: var(--color-background-tertiary, #232733);
+      color: var(--color-text-primary, #ffffff);
+      border-color: var(--color-border-primary, rgba(255, 255, 255, 0.14));
+    }
+    .viewport-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      background: #0b0d11;
+      overflow: auto;
+      position: relative;
+    }
+    .viewport-frame {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      display: block;
+      outline: none;
+    }
+    .viewport-frame.interactive {
+      cursor: default;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+    }
+    .control-hint {
+      position: fixed;
+      bottom: 12px;
+      right: 14px;
+      background: rgba(37, 99, 235, 0.92);
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .empty-state {
+      color: var(--color-text-secondary, #9ca3af);
+      text-align: center;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <!-- INJECT_SCRIPT -->
+</body>
+</html>

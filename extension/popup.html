@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Browser Bridge</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 320px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f1117;
+      color: #e5e7eb;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+    .status-card {
+      background: #181b23;
+      border: 1px solid #262b36;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot.on { background: #10b981; box-shadow: 0 0 8px #10b98180; }
+    .dot.wait { background: #f59e0b; }
+    .dot.off { background: #6b7280; }
+    .status-text { font-size: 12px; font-weight: 500; }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 12px;
+    }
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #374151;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    input:checked + .slider { background: #10b981; }
+    input:checked + .slider:before { transform: translateX(18px); }
+    .port-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    input[type="number"] {
+      width: 72px;
+      background: #181b23;
+      border: 1px solid #2d3340;
+      color: #f9fafb;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 12px;
+    }
+    button {
+      background: #262b36;
+      color: #e5e7eb;
+      border: 1px solid #353b4a;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    button:hover { background: #323846; }
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 12px 0 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tab-list {
+      max-height: 140px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tab-item {
+      background: #181b23;
+      border: 1px solid #262b36;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tab-info { overflow: hidden; }
+    .tab-title {
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab-url {
+      font-size: 10px;
+      color: #9ca3af;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .empty { font-size: 11px; color: #6b7280; padding: 6px 0; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="title">Browser Bridge</div>
+      <div class="subtitle">v2.1.7 · Universal Chromium MCP + CDP</div>
+    </div>
+  </div>
+
+  <div class="status-card">
+    <div id="statusDot" class="dot wait"></div>
+    <div id="statusText" class="status-text">Checking status...</div>
+  </div>
+
+  <div class="row">
+    <span>Allow AI Agent Access</span>
+    <label class="switch">
+      <input id="enabledToggle" type="checkbox" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="row">
+    <span>User Control (Pause Agent)</span>
+    <button id="pauseBtn">Pause</button>
+  </div>
+
+  <div class="row">
+    <span>Bridge Port</span>
+    <div class="port-box">
+      <input id="portInput" type="number" min="1024" max="65535" />
+      <button id="savePortBtn">Save</button>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>Attached Tabs</span>
+    <button id="detachAllBtn">Detach All</button>
+  </div>
+  <div id="tabList" class="tab-list"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

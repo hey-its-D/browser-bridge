@@ -1,0 +1,103 @@
+name: Build & Release Browser Bridge
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-binaries:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: browser-bridge-win-x64.exe
+            bin_path: server-rs/target/release/browser-bridge.exe
+          - os: ubuntu-latest
+            artifact: browser-bridge-linux-x64
+            bin_path: server-rs/target/release/browser-bridge
+          - os: macos-latest
+            artifact: browser-bridge-macos-arm64
+            bin_path: server-rs/target/release/browser-bridge
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build MCP App UI bundle
+        working-directory: server
+        run: |
+          npm ci
+          npm run build:ui
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            server-rs/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('server-rs/Cargo.toml') }}
+
+      - name: Build Rust release binary
+        working-directory: server-rs
+        run: cargo build --release
+
+      - name: Prepare artifact
+        shell: bash
+        run: cp "${{ matrix.bin_path }}" "${{ matrix.artifact }}"
+
+      - name: Upload binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.artifact }}
+
+  package-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Zip unpacked extension
+        run: |
+          cd extension
+          zip -r ../browser-bridge-extension.zip .
+
+      - name: Upload extension zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-bridge-extension.zip
+          path: browser-bridge-extension.zip
+
+  publish-release:
+    needs: [build-binaries, package-extension]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/*

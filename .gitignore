@@ -1,0 +1,10 @@
+extension.pem
+extension.crx
+browser-bridge.exe
+.bridge-token
+server/.bridge-token
+CARA-KONEK-ANTIGRAVITY.md
+server/node_modules/
+server-rs/target/
+*.log
+.mcp-trace.log

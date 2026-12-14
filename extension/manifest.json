@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Bridge",
+  "version": "2.1.7",
+  "author": "Uwuh (hey-its-D)",
+  "homepage_url": "https://github.com/hey-its-D/browser-bridge",
+  "description": "Connects any Chromium browser (Brave, Chrome, Edge, etc.) to AI agents via chrome.debugger (CDP) and a local MCP bridge.",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "tabGroups",
+    "webNavigation",
+    "downloads",
+    "storage",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Browser Bridge",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
