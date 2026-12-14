@@ -9,7 +9,7 @@ import {
   applyHostStyleVariables,
 } from "@modelcontextprotocol/ext-apps";
 
-const app = new App({ name: "Browser Bridge", version: "2.1.7" }, {});
+const app = new App({ name: "Browser Bridge", version: "2.1.8" }, {});
 const root = document.getElementById("root");
 
 const state = {
@@ -61,6 +61,7 @@ async function callServer(name, args = {}) {
 }
 
 async function refreshView(force = false) {
+  if (!force && document.hidden) return;
   if (state.busy || (state.inputInFlight && !force)) return;
   state.busy = true;
   try {
@@ -103,8 +104,12 @@ function syncLivePolling() {
     clearInterval(state.refreshTimer);
     state.refreshTimer = null;
   }
-  if ((state.mode === "pane" || state.expanded) && state.live) {
-    const interval = state.pausedByUser ? 650 : 1500;
+  if (state.live) {
+    const interval = state.pausedByUser
+      ? 650
+      : state.mode === "card" && !state.expanded
+        ? 1400
+        : 1200;
     state.refreshTimer = setInterval(() => refreshView(false), interval);
   }
 }
@@ -240,8 +245,49 @@ function bindInteractiveViewport(imgEl) {
   });
 }
 
+function getCardStructureKey() {
+  return `card:${state.expanded}:${state.pausedByUser}:${state.status}:${state.live}:${Boolean(state.preview?.data)}`;
+}
+
+function updateCardFrameOnly() {
+  const imgEl = document.getElementById("previewImg");
+  if (imgEl && state.preview?.data) {
+    imgEl.src = `data:${state.preview.mimeType || "image/jpeg"};base64,${state.preview.data}`;
+  }
+  const subEl = document.getElementById("cardSub");
+  if (subEl) {
+    const subtitle = state.pausedByUser ? "User in control" : state.status || "Completed";
+    subEl.textContent = `${subtitle}${state.url ? ` · ${getHostname(state.url)}` : ""}`;
+  }
+}
+
+function openCardPreview() {
+  if (!state.expanded) {
+    callServer(
+      "open_preview",
+      typeof state.tabId === "number" ? { tabId: state.tabId } : {}
+    ).catch(() => {});
+    state.expanded = true;
+    state.lastStructureKey = "";
+    refreshView(true);
+    syncLivePolling();
+    render();
+  } else {
+    state.expanded = false;
+    state.lastStructureKey = "";
+    syncLivePolling();
+    render();
+  }
+}
+
 function renderCard() {
-  state.lastStructureKey = "";
+  const nextKey = getCardStructureKey();
+  if (state.lastStructureKey === nextKey && document.getElementById("cardRoot")) {
+    updateCardFrameOnly();
+    return;
+  }
+  state.lastStructureKey = nextKey;
+
   const imgSrc = state.preview?.data
     ? `data:${state.preview.mimeType || "image/jpeg"};base64,${state.preview.data}`
     : "";
@@ -256,13 +302,14 @@ function renderCard() {
     : state.status || "Completed";
 
   root.innerHTML = `
-    <div class="card ${state.expanded ? "expanded" : ""}">
+    <div class="card ${state.expanded ? "expanded" : ""}" id="cardRoot">
       <div class="card-header">
         <div class="globe-badge ${badgeClass}">${globeSvg()}</div>
         <div class="card-meta">
           <div class="card-title">Browser</div>
-          <div class="card-status">${esc(subtitle)}${state.url ? ` · ${esc(getHostname(state.url))}` : ""}</div>
+          <div class="card-status" id="cardSub">${esc(subtitle)}${state.url ? ` · ${esc(getHostname(state.url))}` : ""}</div>
         </div>
+        <span class="btn btn-live ${state.live ? "on" : ""}" style="pointer-events:none;font-size:11px;padding:3px 8px;">${state.live ? "● Live" : "Paused"}</span>
       </div>
       ${
         imgSrc
@@ -284,19 +331,9 @@ function renderCard() {
     </div>
   `;
 
-  document.getElementById("btnTogglePreview")?.addEventListener("click", () => {
-    state.expanded = !state.expanded;
-    if (state.expanded) refreshView(true);
-    syncLivePolling();
-    render();
-  });
+  document.getElementById("btnTogglePreview")?.addEventListener("click", openCardPreview);
   document.getElementById("thumbWrap")?.addEventListener("click", () => {
-    if (!state.expanded) {
-      state.expanded = true;
-      refreshView(true);
-      syncLivePolling();
-      render();
-    }
+    if (!state.expanded) openCardPreview();
   });
   document.getElementById("btnControl")?.addEventListener("click", toggleControl);
   document.getElementById("btnFocus")?.addEventListener("click", focusBrave);
@@ -467,6 +504,7 @@ app.onhostcontextchanged = (ctx) => {
     } else {
       render();
     }
+    syncLivePolling();
   } catch (err) {
     state.status = "Error";
     state.summary = err instanceof Error ? err.message : String(err);

@@ -18,7 +18,7 @@ use tokio::sync::{mpsc, oneshot, Mutex, RwLock};
 use tokio_tungstenite::tungstenite::handshake::server::{ErrorResponse, Request, Response};
 use tokio_tungstenite::tungstenite::Message;
 
-const VERSION: &str = "2.1.7";
+const VERSION: &str = "2.1.8";
 const DEFAULT_PORT: u16 = 19222;
 const UI_URI: &str = "ui://browser-bridge/browser.html";
 const UI_HTML: &str = include_str!("../../server/ui/dist/browser-app.html");
@@ -698,7 +698,7 @@ async fn run_mcp() {
                             "protocolVersion": negotiated_ver,
                             "capabilities": { "tools": {}, "resources": {} },
                             "serverInfo": { "name": "browser-bridge", "version": VERSION },
-                            "instructions": "Fast Chromium browser loop: 1) Call snapshot (supports diff:true) for compact refs (e1, e2...). 2) Use batch to run sequences in one turn. 3) Use wait_for (supports networkIdle:true) instead of polling snapshot."
+                            "instructions": "Fast Chromium browser loop: 1) Call snapshot (supports diff:true) for compact refs (e1, e2...). 2) Use batch to run sequences in one turn. 3) Use wait_for (supports networkIdle:true) instead of polling snapshot. 4) Call open_preview to open/focus the live Side Pane when visually driving a browser."
                         }
                     })
                 }

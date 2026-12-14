@@ -1,6 +1,6 @@
 {
   "name": "browser-bridge",
-  "version": "2.1.7",
+  "version": "2.1.8",
   "description": "Universal Chromium MCP Server and WebSocket Hub via chrome.debugger (CDP)",
   "author": "Uwuh (hey-its-D)",
   "license": "AGPL-3.0-or-later",

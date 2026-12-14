@@ -462,7 +462,7 @@ const TOOLS = [
 const server = new Server(
   {
     name: "browser-bridge",
-    version: "2.1.7",
+    version: "2.1.8",
   },
   {
     capabilities: {

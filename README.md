@@ -15,7 +15,7 @@
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--or--later-8b5cf6?style=for-the-badge" alt="License: AGPL-3.0-or-later"></a>
-  <a href="https://github.com/hey-its-D/browser-bridge/releases"><img src="https://img.shields.io/badge/Release-v2.1.7-10b981?style=for-the-badge" alt="Version v2.1.7"></a>
+  <a href="https://github.com/hey-its-D/browser-bridge/releases"><img src="https://img.shields.io/badge/Release-v2.1.8-10b981?style=for-the-badge" alt="Version v2.1.8"></a>
   <img src="https://img.shields.io/badge/Server-Rust%20Single%20Binary-f97316?style=for-the-badge&logo=rust" alt="Rust Single Binary">
   <img src="https://img.shields.io/badge/Extension-Chromium%20MV3-3b82f6?style=for-the-badge&logo=googlechrome" alt="Chromium MV3">
   <a href="https://github.com/hey-its-D/browser-bridge/stargazers"><img src="https://img.shields.io/github/stars/hey-its-D/browser-bridge?style=for-the-badge&color=eab308" alt="GitHub Stars"></a>
@@ -36,7 +36,7 @@
 
 ## ✨ Why Browser Bridge?
 
-| Feature | Browser Bridge (`v2.1.7`) | Headless Playwright / Puppeteer |
+| Feature | Browser Bridge (`v2.1.8`) | Headless Playwright / Puppeteer |
 | :--- | :--- | :--- |
 | **Real Logins & Cookies** | Uses your live browser profile directly | Starts blank or needs complex cookie export |
 | **Anti-Bot / CAPTCHA Friendly** | Runs in your genuine Chromium session | Easily flagged as headless automation |

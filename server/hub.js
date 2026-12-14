@@ -13,7 +13,7 @@ import { WebSocketServer, WebSocket } from "ws";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const HOST = "127.0.0.1";
 const PORT = Number(process.env.BRAVE_BRIDGE_PORT || 19222);
-const VERSION = "2.1.7";
+const VERSION = "2.1.8";
 const TOKEN_PATH = path.join(__dirname, ".bridge-token");
 const RECONNECT_WAIT_MS = 5000;
 

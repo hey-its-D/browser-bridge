@@ -5,7 +5,7 @@
 
 const DEFAULT_PORT = 19222;
 const KEEPALIVE_ALARM = "browser-bridge-keepalive";
-const VERSION = "2.1.7";
+const VERSION = "2.1.8";
 
 let ws = null;
 let pingTimer = null;

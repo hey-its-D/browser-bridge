@@ -1,6 +1,6 @@
 [package]
 name = "browser-bridge"
-version = "2.1.7"
+version = "2.1.8"
 edition = "2021"
 description = "Lightweight single-binary MCP server and WebSocket hub for Browser Bridge"
 authors = ["Uwuh (hey-its-D)"]
