@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--or--later-8b5cf6?style=for-the-badge" alt="License: AGPL-3.0-or-later"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-8b5cf6?style=for-the-badge" alt="License: Apache-2.0"></a>
   <a href="https://github.com/hey-its-D/browser-bridge/releases"><img src="https://img.shields.io/badge/Release-v2.1.8-10b981?style=for-the-badge" alt="Version v2.1.8"></a>
   <img src="https://img.shields.io/badge/Server-Rust%20Single%20Binary-f97316?style=for-the-badge&logo=rust" alt="Rust Single Binary">
   <img src="https://img.shields.io/badge/Extension-Chromium%20MV3-3b82f6?style=for-the-badge&logo=googlechrome" alt="Chromium MV3">
@@ -141,15 +141,14 @@ Atau jalankan fallback Node.js dengan `node server/mcp.js`.
 
 ---
 
-## ⚖️ Lisensi & Atribusi (`AGPL-3.0-or-later`)
+## ⚖️ Lisensi & Atribusi (`Apache-2.0`)
 
 Hak Cipta © 2026 **Uwuh ([hey-its-D](https://github.com/hey-its-D))**  
-Repositori Asli: **https://github.com/hey-its-D/browser-bridge**
+Repositori Open-Source Asli: **https://github.com/hey-its-D/browser-bridge**
 
-Proyek ini adalah perangkat lunak *open-source* gratis di bawah lisensi **GNU Affero General Public License v3.0 (`AGPL-3.0-or-later`)** — lihat [`LICENSE`](LICENSE) dan [`NOTICE`](NOTICE).
+Proyek ini adalah perangkat lunak *open-source* di bawah lisensi **Apache License 2.0 (`Apache-2.0`)** — lihat [`LICENSE`](LICENSE) dan [`NOTICE`](NOTICE).
 
-- **Setiap fork, modifikasi, redistribusi, atau layanan jaringan/SaaS WAJIB:**
+- **Penggunaan komersial, modifikasi, dan penjualan ulang diperbolehkan**, dengan syarat wajib bagi setiap fork, redistribusi, atau produk komersial:
   1. Mempertahankan file [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), dan seluruh header hak cipta.
-  2. Mencantumkan kredit pemilik asli **Uwuh (`hey-its-D`)** dan tautan kembali ke **https://github.com/hey-its-D/browser-bridge**.
-  3. Menyatakan perubahan yang dilakukan dan mempublikasikan seluruh source code turunannya secara gratis di bawah lisensi `AGPL-3.0-or-later`.
-- Menghapus atribusi pemilik asli atau mengubah lisensi untuk dijual ulang secara tertutup (*closed-source*) dilarang keras dan melanggar lisensi AGPLv3.
+  2. Mencantumkan kredit pemilik asli **Uwuh (`hey-its-D`)** serta menyertakan tautan yang jelas ke repositori open-source **https://github.com/hey-its-D/browser-bridge**.
+  3. Menyatakan dengan jelas perubahan apa saja yang dilakukan pada file asli.

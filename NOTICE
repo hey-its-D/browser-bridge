@@ -1,20 +1,21 @@
 Browser Bridge (BrowserBridge)
 Copyright (c) 2026 Uwuh (hey-its-D)
-Original Repository: https://github.com/hey-its-D/browser-bridge
-License: GNU Affero General Public License v3.0 (AGPL-3.0-or-later)
+Original Open-Source Repository: https://github.com/hey-its-D/browser-bridge
+License: Apache License 2.0 (Apache-2.0)
 
-ATTRIBUTION & COPYLEFT NOTICE:
-1. This project is free and open-source software licensed under the GNU Affero
-   General Public License v3.0 (see the LICENSE file for full terms).
-2. Any fork, redistribution, derivative work, or modified version (including
-   network/SaaS deployments) MUST:
-   a) Retain this NOTICE file and the LICENSE file intact;
-   b) Preserve all copyright headers and attribution to the original author
-      Uwuh (hey-its-D) and original repository
-      https://github.com/hey-its-D/browser-bridge;
-   c) Prominently state any modifications made to the original files; and
-   d) License the entire work and publish its complete corresponding source code
-      for free under AGPL-3.0-or-later.
-3. Removing author attribution, rebranding to hide origin, or relicensing this
-   code for proprietary/closed-source commercial resale is strictly prohibited
-   and violates the GNU AGPLv3 license.
+ATTRIBUTION NOTICE (Apache License 2.0, Section 4):
+1. Commercial use, modification, distribution, and resale of this software
+   are PERMITTED under the Apache License 2.0 (see LICENSE for full terms).
+2. Under Section 4(a)-(d) of the Apache License 2.0, ANY fork, redistribution,
+   derivative work, or commercial product that includes or builds upon this
+   software MUST:
+   a) Retain this NOTICE file and a copy of the LICENSE file;
+   b) Preserve all copyright, patent, trademark, and attribution notices in the
+      source files;
+   c) Prominently credit the original author Uwuh (hey-its-D) and include a
+      visible link to the original open-source repository:
+      https://github.com/hey-its-D/browser-bridge; and
+   d) Clearly mark any modified files with prominent notices stating that you
+      changed the files.
+3. Removing author credit, stripping this NOTICE file, or hiding the original
+   open-source repository link violates the Apache License 2.0.

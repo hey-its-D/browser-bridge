@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--or--later-8b5cf6?style=for-the-badge" alt="License: AGPL-3.0-or-later"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-8b5cf6?style=for-the-badge" alt="License: Apache-2.0"></a>
   <a href="https://github.com/hey-its-D/browser-bridge/releases"><img src="https://img.shields.io/badge/Release-v2.1.8-10b981?style=for-the-badge" alt="Version v2.1.8"></a>
   <img src="https://img.shields.io/badge/Server-Rust%20Single%20Binary-f97316?style=for-the-badge&logo=rust" alt="Rust Single Binary">
   <img src="https://img.shields.io/badge/Extension-Chromium%20MV3-3b82f6?style=for-the-badge&logo=googlechrome" alt="Chromium MV3">
@@ -141,15 +141,14 @@ Or run the Node.js fallback directly with `node server/mcp.js`.
 
 ---
 
-## ⚖️ License & Attribution (`AGPL-3.0-or-later`)
+## ⚖️ License & Attribution (`Apache-2.0`)
 
 Copyright © 2026 **Uwuh ([hey-its-D](https://github.com/hey-its-D))**  
-Original Repository: **https://github.com/hey-its-D/browser-bridge**
+Original Open-Source Repository: **https://github.com/hey-its-D/browser-bridge**
 
-This project is free and open-source software licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-or-later`)** — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+This project is open-source software licensed under the **Apache License 2.0 (`Apache-2.0`)** — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
-- **Forks, modifications, and network/SaaS deployments MUST:**
-  1. Keep [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and all copyright headers intact.
-  2. Credit the original author **Uwuh (`hey-its-D`)** and link back to **https://github.com/hey-its-D/browser-bridge**.
-  3. Clearly state any changes made and release the full corresponding source code for free under `AGPL-3.0-or-later`.
-- Removing attribution or relicensing this project for proprietary/closed-source commercial resale is strictly prohibited.
+- **Commercial use, modification, and resale are permitted**, provided that any fork, redistribution, or commercial product:
+  1. Keeps [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and all copyright headers intact.
+  2. Prominently credits the original author **Uwuh (`hey-its-D`)** and includes a visible link to the open-source repository **https://github.com/hey-its-D/browser-bridge**.
+  3. Clearly notes any modifications made to the original files.

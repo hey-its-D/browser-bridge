@@ -1,7 +1,7 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Uwuh (hey-its-D)
-// Original Repository: https://github.com/hey-its-D/browser-bridge
-// Forks & derivatives must retain attribution and remain under AGPL-3.0-or-later.
+// Original Open-Source Repository: https://github.com/hey-its-D/browser-bridge
+// Commercial use permitted; must retain attribution, NOTICE, and open-source link.
 
 use futures_util::{SinkExt, StreamExt};
 use serde_json::{json, Value};

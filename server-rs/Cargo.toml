@@ -4,9 +4,8 @@ version = "2.1.8"
 edition = "2021"
 description = "Lightweight single-binary MCP server and WebSocket hub for Browser Bridge"
 authors = ["Uwuh (hey-its-D)"]
-license = "AGPL-3.0-or-later"
+license = "Apache-2.0"
 repository = "https://github.com/hey-its-D/browser-bridge"
-homepage = "https://github.com/hey-its-D/browser-bridge"
 
 [dependencies]
 futures-util = "0.3"

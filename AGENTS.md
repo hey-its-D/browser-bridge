@@ -5,15 +5,15 @@
 
 ---
 
-## 0. License & Attribution Guardrails (`AGPL-3.0-or-later`)
+## 0. License & Attribution Guardrails (`Apache-2.0`)
 
 - **Author:** `Uwuh (hey-its-D)`
-- **Original Repository:** `https://github.com/hey-its-D/browser-bridge`
-- **License:** `GNU Affero General Public License v3.0 (AGPL-3.0-or-later)` — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+- **Original Open-Source Repository:** `https://github.com/hey-its-D/browser-bridge`
+- **License:** `Apache License 2.0 (Apache-2.0)` — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 - **Mandatory Rules for AI Agents:**
+  - Commercial use, modification, and resale are permitted under `Apache-2.0`.
   - **NEVER** remove, strip, or alter `LICENSE`, `NOTICE`, SPDX/copyright headers, or attribution to `Uwuh (hey-its-D)` and `https://github.com/hey-its-D/browser-bridge`.
-  - **NEVER** relicense, white-label, or convert this codebase into proprietary/closed-source software for commercial resale.
-  - Any fork, derivative work, or network/SaaS deployment MUST retain attribution and remain licensed under `AGPL-3.0-or-later`.
+  - Any fork, derivative work, or commercial product MUST visibly credit `Uwuh (hey-its-D)` and link back to `https://github.com/hey-its-D/browser-bridge`, and mark modified files.
 
 ---
 
